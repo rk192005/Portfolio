@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Kumar D | ECE Engineer & AI Innovator</title>
+    <meta name="description" content="Portfolio of Raj Kumar D — Electronics & Communication Engineer specializing in Embedded Systems, IoT, AI & Deep Learning. DRDO Intern. SRM Trichy 2027.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-bracket">[</span>RK<span class="logo-bracket">]</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+                <li><a href="#projects" class="nav-link" data-text="Projects">Projects</a></li>
+                <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
+                <li><a href="#experience" class="nav-link" data-text="Experience">Experience</a></li>
+                <li><a href="#certifications" class="nav-link" data-text="Certs">Certs</a></li>
+                <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
+                <li><a href="resume.pdf" target="_blank" class="nav-cta">Resume ↗</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="hero">
+        <div class="hero-inner hero-split">
+
+            <!-- LEFT: Text Content -->
+            <div class="hero-text-col">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Available for Opportunities
+                </div>
+                <p class="hero-greeting">Hello, World. I'm</p>
+                <h1 class="hero-name">
+                    <span class="glitch" data-text="Raj Kumar D">Raj Kumar D</span>
+                </h1>
+                <div class="hero-roles">
+                    <span class="role-prefix">_</span>
+                    <span class="typed-text" id="typedText"></span>
+                    <span class="typed-cursor">|</span>
+                </div>
+                <p class="hero-desc">
+                    B.Tech Electronics &amp; Communication Engineer at SRM Trichy (2027) &middot; CGPA 8.03 &middot;
+                    DRDO Intern &middot; Passionate about embedded systems, AI, and products that matter.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">
+                        <span>Explore Work</span>
+                        <i class="icon ion-arrow-right-c"></i>
+                    </a>
+                    <a href="mailto:rajkumar.durai1905@gmail.com" class="btn-ghost">
+                        <i class="icon ion-email"></i>
+                        <span>Say Hello</span>
+                    </a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/rk192005" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <i class="icon ion-social-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/rajkumarduraipandian/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <i class="icon ion-social-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="mailto:rajkumar.durai1905@gmail.com" class="social-pill">
+                        <i class="icon ion-email"></i> Email
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Floating Transparent Photo -->
+            <div class="hero-photo-col">
+                <div class="photo-glow-wrap">
+                    <div class="photo-ring photo-ring-1"></div>
+                    <div class="photo-ring photo-ring-2"></div>
+                    <div class="avatar-placeholder" style="width: 250px; height: 250px; margin: 0 auto; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; animation: photoFloat 4s ease-in-out infinite;">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.5));">
+                            <defs>
+                                <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00ffcc" />
+                                    <stop offset="100%" stop-color="#ff00ff" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="90" fill="rgba(5, 5, 16, 0.6)" stroke="url(#avatarGrad)" stroke-width="4" stroke-dasharray="10 5" opacity="0.8"/>
+                            <text x="50%" y="54%" font-family="'Orbitron', sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" style="text-shadow: 0 0 20px #00ffcc;">RK</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 01. about_me</p>
+                <h2 class="section-title">Who Am I?</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text glass-card tilt-card">
+                    <p>
+                        I'm a final-year <span class="highlight">Electronics & Communication Engineering</span> student
+                        at SRM Institute of Science and Technology, Trichy (Class of 2027) with a CGPA of <span class="highlight">8.03/10</span>.
+                    </p>
+                    <p>
+                        My passion lies at the intersection of <span class="highlight">hardware and intelligence</span> — 
+                        from crafting low-level embedded firmware to designing AI models that run on real-world devices.
+                        I completed a research internship at <span class="highlight">DRDO</span> where I led engineering 
+                        design projects and applied mathematical modeling to defense applications.
+                    </p>
+                    <p>
+                        I'm actively seeking roles in <span class="highlight">product-based companies</span> where 
+                        I can build scalable, impactful technology at the edge of hardware and software.
+                    </p>
+                    <div class="about-tags">
+                        <span class="mini-tag">🔧 Hardware Hacker</span>
+                        <span class="mini-tag">🧠 AI Enthusiast</span>
+                        <span class="mini-tag">🌐 IoT Builder</span>
+                        <span class="mini-tag">🚀 Problem Solver</span>
+                    </div>
+                </div>
+
+                <div class="about-stats-col">
+                    <div class="stat-card tilt-card glass-card">
+                        <div class="stat-num" data-target="8.03">0</div>
+                        <div class="stat-label">CGPA / 10</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:80.3%"></div></div>
+                    </div>
+                    <div class="stat-card tilt-card glass-card">
+                        <div class="stat-num" data-target="6" data-suffix="+">0</div>
+                        <div class="stat-label">Projects Built</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:75%"></div></div>
+                    </div>
+                    <div class="stat-card tilt-card glass-card">
+                        <div class="stat-num" data-target="1">0</div>
+                        <div class="stat-label">DRDO Internship</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+                    </div>
+                    <div class="stat-card tilt-card glass-card">
+                        <div class="stat-num" data-target="5" data-suffix="+">0</div>
+                        <div class="stat-label">Certifications</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 02. projects</p>
+                <h2 class="section-title">Key Innovations</h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card glass-card tilt-card featured">
+                    <div class="proj-badge">Featured</div>
+                    <div class="proj-icon">🦴</div>
+                    <h3>AI Bone Fracture Detection</h3>
+                    <p class="proj-date">Feb 2026 – Present</p>
+                    <p class="proj-desc">
+                        AI-powered medical imaging system that automatically detects bone fractures from X-ray images 
+                        using Convolutional Neural Networks (CNN). Achieves high-accuracy diagnosis assistance, 
+                        reducing analysis time significantly.
+                    </p>
+                    <div class="proj-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">CNN</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/rk192005" target="_blank" class="proj-link">
+                            <i class="icon ion-social-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card tilt-card">
+                    <div class="proj-icon">🎓</div>
+                    <h3>LearnVerse – AI Learning Platform</h3>
+                    <p class="proj-date">AMD Hackathon</p>
+                    <p class="proj-desc">
+                        Built an AI-powered personalized learning platform for engineering students integrating 
+                        multiple AI agents for adaptive learning, skill tracking, and career guidance.
+                    </p>
+                    <div class="proj-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">AI Agents</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/rk192005" target="_blank" class="proj-link">
+                            <i class="icon ion-social-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card tilt-card">
+                    <div class="proj-icon">🤖</div>
+                    <h3>Self-Balancing Robot</h3>
+                    <p class="proj-date">Sept 2025 – Nov 2025</p>
+                    <p class="proj-desc">
+                        Designed a custom Arithmetic Logic Unit (ALU) using Verilog HDL to accelerate 
+                        balance-control calculations. Real-time PID control fused with custom 
+                        VLSI hardware acceleration for precision stability.
+                    </p>
+                    <div class="proj-tags">
+                        <span class="tag">Verilog</span>
+                        <span class="tag">VLSI</span>
+                        <span class="tag">Embedded C</span>
+                        <span class="tag">PID Control</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/rk192005" target="_blank" class="proj-link">
+                            <i class="icon ion-social-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card tilt-card">
+                    <div class="proj-icon">🔒</div>
+                    <h3>IoT Laser Security Alarm</h3>
+                    <p class="proj-date">Feb 2025 – Apr 2025</p>
+                    <p class="proj-desc">
+                        IoT-enabled intrusion detection system using a laser beam, LDR sensor, and Arduino 
+                        microcontroller with real-time alerts and remote monitoring via Python backend.
+                    </p>
+                    <div class="proj-tags">
+                        <span class="tag">Arduino</span>
+                        <span class="tag">IoT</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C++</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/rk192005" target="_blank" class="proj-link">
+                            <i class="icon ion-social-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card tilt-card">
+                    <div class="proj-icon">📐</div>
+                    <h3>Cubic Spline Interpolation</h3>
+                    <p class="proj-date">DRDO Research · Jun 2025</p>
+                    <p class="proj-desc">
+                        Implementation and analysis of cubic spline methods for accurate curve fitting in 
+                        engineering applications. Applied to CAD modeling for defense-grade design precision.
+                    </p>
+                    <div class="proj-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">NumPy</span>
+                        <span class="tag">CAD</span>
+                        <span class="tag">Math Modeling</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/rk192005" target="_blank" class="proj-link">
+                            <i class="icon ion-social-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 03. skills</p>
+                <h2 class="section-title">Tech Arsenal</h2>
+            </div>
+
+            <div class="skills-layout">
+                <div class="skill-group glass-card tilt-card">
+                    <div class="skill-group-icon">⌨️</div>
+                    <h3>Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Python</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:95%"></div></div>
+                            <span class="skill-pct">95%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">C++</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:90%"></div></div>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">C</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:88%"></div></div>
+                            <span class="skill-pct">88%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Verilog HDL</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:85%"></div></div>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">JavaScript</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:78%"></div></div>
+                            <span class="skill-pct">78%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-group glass-card tilt-card">
+                    <div class="skill-group-icon">🔬</div>
+                    <h3>Domains</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Embedded Systems</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:92%"></div></div>
+                            <span class="skill-pct">92%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">AI & Deep Learning</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:87%"></div></div>
+                            <span class="skill-pct">87%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">IoT Development</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:90%"></div></div>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">VLSI Design</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:82%"></div></div>
+                            <span class="skill-pct">82%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Hardware Design</span>
+                            <div class="skill-bar"><div class="skill-prog" style="--w:85%"></div></div>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-group glass-card tilt-card">
+                    <div class="skill-group-icon">🛠️</div>
+                    <h3>Tools & Frameworks</h3>
+                    <div class="tool-chips">
+                        <span class="chip">Arduino IDE</span>
+                        <span class="chip">TensorFlow</span>
+                        <span class="chip">OpenCV</span>
+                        <span class="chip">React</span>
+                        <span class="chip">Node.js</span>
+                        <span class="chip">CAD (SolidWorks)</span>
+                        <span class="chip">MATLAB</span>
+                        <span class="chip">Git & GitHub</span>
+                        <span class="chip">PCB Design</span>
+                        <span class="chip">Raspberry Pi</span>
+                        <span class="chip">AWS</span>
+                        <span class="chip">Linux</span>
+                    </div>
+                </div>
+
+                <div class="skill-group glass-card tilt-card">
+                    <div class="skill-group-icon">🌍</div>
+                    <h3>Languages Spoken</h3>
+                    <div class="lang-list">
+                        <div class="lang-row">
+                            <span class="lang-name">Tamil</span>
+                            <span class="lang-level native">Native</span>
+                        </div>
+                        <div class="lang-row">
+                            <span class="lang-name">English</span>
+                            <span class="lang-level professional">Professional</span>
+                        </div>
+                        <div class="lang-row">
+                            <span class="lang-name">Telugu</span>
+                            <span class="lang-level conversational">Conversational</span>
+                        </div>
+                        <div class="lang-row">
+                            <span class="lang-name">French</span>
+                            <span class="lang-level conversational">Elementary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 04. experience</p>
+                <h2 class="section-title">Journey So Far</h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item" data-side="left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card tilt-card">
+                        <div class="tl-header">
+                            <div>
+                                <h3 class="tl-title">CAD Designer & Team Lead</h3>
+                                <p class="tl-company">🏛️ DRDO – Defence Research & Development Organisation</p>
+                            </div>
+                            <span class="tl-date">Jun – Jul 2025</span>
+                        </div>
+                        <p class="tl-desc">
+                            Led a team in designing and analyzing engineering models using CAD software. 
+                            Implemented cubic spline interpolation techniques for accurate curve fitting in mission-critical 
+                            defense engineering tasks. Developed technical documentation and contributed to research-grade 
+                            project deliverables.
+                        </p>
+                        <div class="tl-chips">
+                            <span class="chip">CAD Design</span>
+                            <span class="chip">Team Leadership</span>
+                            <span class="chip">Mathematical Modeling</span>
+                            <span class="chip">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-side="right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card tilt-card">
+                        <div class="tl-header">
+                            <div>
+                                <h3 class="tl-title">Public Relations Officer</h3>
+                                <p class="tl-company">🎓 SRMIST Trichy – Student Council</p>
+                            </div>
+                            <span class="tl-date">Jul 2025 – May 2026</span>
+                        </div>
+                        <p class="tl-desc">
+                            Serving as PRO for the student council — managing official communications, 
+                            coordinating student-led initiatives, and organizing workshops and events 
+                            for the engineering community. Responsible for branding and outreach strategy.
+                        </p>
+                        <div class="tl-chips">
+                            <span class="chip">Leadership</span>
+                            <span class="chip">Communication</span>
+                            <span class="chip">Event Management</span>
+                            <span class="chip">Community Building</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CERTIFICATIONS ===================== -->
+    <section id="certifications" class="section certifications">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 05. certifications</p>
+                <h2 class="section-title">Credentials</h2>
+            </div>
+
+            <div class="certs-grid">
+                <div class="cert-card glass-card tilt-card">
+                    <div class="cert-logo aws">AWS</div>
+                    <div class="cert-info">
+                        <h3>Data Engineering</h3>
+                        <p>Amazon Web Services · Jan 2025</p>
+                    </div>
+                    <div class="cert-glow"></div>
+                </div>
+
+                <div class="cert-card glass-card tilt-card">
+                    <div class="cert-logo aws">AWS</div>
+                    <div class="cert-info">
+                        <h3>Cloud Foundations</h3>
+                        <p>Amazon Web Services · Feb 2025</p>
+                    </div>
+                    <div class="cert-glow"></div>
+                </div>
+
+                <div class="cert-card glass-card tilt-card">
+                    <div class="cert-logo jpm">JPM</div>
+                    <div class="cert-info">
+                        <h3>Investment Banking Simulation</h3>
+                        <p>JPMorgan Chase & Co. · DCF Modeling</p>
+                    </div>
+                    <div class="cert-glow"></div>
+                </div>
+
+                <div class="cert-card glass-card tilt-card">
+                    <div class="cert-logo lt">L&T</div>
+                    <div class="cert-info">
+                        <h3>Fundamentals of Digital Design for VLSI</h3>
+                        <p>L&T EduTech · Nov 2025</p>
+                    </div>
+                    <div class="cert-glow"></div>
+                </div>
+
+                <div class="cert-card glass-card tilt-card">
+                    <div class="cert-logo mchip">MCH</div>
+                    <div class="cert-info">
+                        <h3>Embedded Systems & Developer Virtual Internship</h3>
+                        <p>Microchip Technology · Jan 2025</p>
+                    </div>
+                    <div class="cert-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">// 06. contact</p>
+                <h2 class="section-title">Let's Connect</h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-left glass-card tilt-card">
+                    <h3>Open to Opportunities</h3>
+                    <p>
+                        I'm actively looking for internships and full-time roles in embedded systems, 
+                        AI/ML, and product engineering. If you think we'd be a great fit, let's talk!
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:rajkumar.durai1905@gmail.com" class="contact-row">
+                            <div class="contact-icon"><i class="icon ion-email"></i></div>
+                            <div>
+                                <p class="c-label">Email</p>
+                                <p class="c-value">rajkumar.durai1905@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="mailto:rk5358@srmist.edu.in" class="contact-row">
+                            <div class="contact-icon"><i class="icon ion-university"></i></div>
+                            <div>
+                                <p class="c-label">Institute Email</p>
+                                <p class="c-value">rk5358@srmist.edu.in</p>
+                            </div>
+                        </a>
+                        <a href="https://github.com/rk192005" target="_blank" class="contact-row">
+                            <div class="contact-icon"><i class="icon ion-social-github"></i></div>
+                            <div>
+                                <p class="c-label">GitHub</p>
+                                <p class="c-value">github.com/rk192005</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rajkumarduraipandian/" target="_blank" class="contact-row">
+                            <div class="contact-icon"><i class="icon ion-social-linkedin"></i></div>
+                            <div>
+                                <p class="c-label">LinkedIn</p>
+                                <p class="c-value">rajkumarduraipandian</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-right glass-card tilt-card">
+                    <h3>Send a Message</h3>
+                    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="What's this about?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Hi Raj, I'd love to connect about..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">
+                            <span>Send Message</span>
+                            <i class="icon ion-paper-airplane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner container">
+            <p class="footer-logo"><span class="logo-bracket">[</span>RK<span class="logo-bracket">]</span> Raj Kumar D</p>
+            <p class="footer-copy">© 2026 · Crafted with passion for innovation.</p>
+            <p class="footer-copy">SRM Institute of Science & Technology, Trichy · Class of 2027</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
