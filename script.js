@@ -325,16 +325,84 @@ function handleSubmit(e) {
 }
 
 // ============================================
-// SPLASH SCREEN DISMISS
+// AUDIO SYSTEM (Web Audio API)
+// ============================================
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const audioCtx = AudioContext ? new AudioContext() : null;
+
+function playTone(freq, type, duration, vol) {
+    if (!audioCtx || audioCtx.state === 'suspended') return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+}
+
+const sfx = {
+    hover: () => playTone(800, 'sine', 0.05, 0.01),
+    click: () => {
+        if (!audioCtx || audioCtx.state === 'suspended') return;
+        playTone(1200, 'square', 0.08, 0.03);
+        playTone(1600, 'sine', 0.1, 0.02);
+    },
+    open: () => {
+        if (!audioCtx || audioCtx.state === 'suspended') return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.8);
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+        
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(800, audioCtx.currentTime);
+        osc2.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.8);
+        osc2.connect(gain);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc2.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+        osc2.stop(audioCtx.currentTime + 0.8);
+    }
+};
+
+// Bind sounds to interactive elements
+window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a, button, .social-pill, .nav-link, .proj-link').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            if (audioCtx && audioCtx.state === 'running') sfx.hover();
+        });
+        el.addEventListener('click', () => {
+            if (audioCtx && audioCtx.state === 'running') sfx.click();
+        });
+    });
+});
+
+// ============================================
+// SPLASH SCREEN DISMISS & AUDIO INIT
 // ============================================
 (function () {
     const splash = document.getElementById('splash-screen');
     const statusEl = splash?.querySelector('.splash-status');
+    const enterBtn = document.getElementById('splash-enter');
+    const splashBar = splash?.querySelector('.splash-bar');
+    
     const messages = [
         'Initializing portfolio...', 
         'Loading components...', 
         'Calibrating UI...', 
-        'Ready!'
+        'System Ready.'
     ];
     let idx = 0;
     const msgInterval = setInterval(() => {
@@ -343,13 +411,30 @@ function handleSubmit(e) {
         }
     }, 800);
 
-    // Hide splash after ~3.2s (when progress bar animation ends)
+    // After ~3.2s, wait for user interaction to enter
     setTimeout(() => {
         clearInterval(msgInterval);
-        if (splash) {
-            splash.classList.add('hidden');
-            // Remove from DOM after fade completes
-            setTimeout(() => splash.remove(), 900);
+        if (enterBtn) {
+            if (splashBar) splashBar.style.display = 'none'; // hide progress bar
+            enterBtn.style.opacity = '1';
+            enterBtn.style.pointerEvents = 'auto';
+            
+            enterBtn.addEventListener('click', () => {
+                // Initialize audio context on first user interaction
+                if (audioCtx) {
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(() => sfx.open());
+                    } else {
+                        sfx.open();
+                    }
+                }
+                
+                if (splash) {
+                    splash.classList.add('hidden');
+                    // Remove from DOM after fade completes
+                    setTimeout(() => splash.remove(), 900);
+                }
+            });
         }
     }, 3200);
 })();
