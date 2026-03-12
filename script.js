@@ -325,13 +325,34 @@ function handleSubmit(e) {
 }
 
 // ============================================
-// PAGE LOAD FADE IN
+// SPLASH SCREEN DISMISS
 // ============================================
-document.body.style.opacity = '0';
-document.body.style.transition = 'opacity 0.6s ease';
-window.addEventListener('load', () => {
-    setTimeout(() => { document.body.style.opacity = '1'; }, 50);
-});
+(function () {
+    const splash = document.getElementById('splash-screen');
+    const statusEl = splash?.querySelector('.splash-status');
+    const messages = [
+        'Initializing portfolio...', 
+        'Loading components...', 
+        'Calibrating UI...', 
+        'Ready!'
+    ];
+    let idx = 0;
+    const msgInterval = setInterval(() => {
+        if (statusEl && idx < messages.length) {
+            statusEl.textContent = messages[idx++];
+        }
+    }, 800);
+
+    // Hide splash after ~3.2s (when progress bar animation ends)
+    setTimeout(() => {
+        clearInterval(msgInterval);
+        if (splash) {
+            splash.classList.add('hidden');
+            // Remove from DOM after fade completes
+            setTimeout(() => splash.remove(), 900);
+        }
+    }, 3200);
+})();
 
 // ============================================
 // CONSOLE EASTER EGG
