@@ -231,7 +231,8 @@ const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            fadeObserver.unobserve(entry.target);
+        } else {
+            entry.target.classList.remove('visible');
         }
     });
 }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
@@ -246,7 +247,13 @@ const skillObserver = new IntersectionObserver((entries) => {
             entry.target.querySelectorAll('.stat-fill').forEach(fill => {
                 fill.classList.add('animate');
             });
-            skillObserver.unobserve(entry.target);
+        } else {
+            entry.target.querySelectorAll('.skill-prog').forEach(bar => {
+                bar.classList.remove('animate');
+            });
+            entry.target.querySelectorAll('.stat-fill').forEach(fill => {
+                fill.classList.remove('animate');
+            });
         }
     });
 }, { threshold: 0.2 });
@@ -254,29 +261,42 @@ const skillObserver = new IntersectionObserver((entries) => {
 // Stat number counter
 const statObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
         const el = entry.target;
-        const target = parseFloat(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-        const isFloat = target % 1 !== 0;
-        let start = 0;
-        const duration = 1500;
-        const step = 16;
-        const increment = target / (duration / step);
+        if (entry.isIntersecting) {
+            // Only start if not already animating
+            if (el.dataset.animating === 'true') return;
+            el.dataset.animating = 'true';
+            
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const isFloat = target % 1 !== 0;
+            let start = 0;
+            const duration = 1500;
+            const step = 16;
+            const increment = target / (duration / step);
 
-        const timer = setInterval(() => {
-            start += increment;
-            if (start >= target) {
-                el.textContent = isFloat ? target.toFixed(2) : Math.floor(target);
-                if (suffix) el.textContent += suffix;
-                clearInterval(timer);
-            } else {
-                el.textContent = isFloat ? start.toFixed(2) : Math.floor(start);
-                if (suffix) el.textContent += suffix;
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    el.textContent = isFloat ? target.toFixed(2) : Math.floor(target);
+                    if (suffix) el.textContent += suffix;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = isFloat ? start.toFixed(2) : Math.floor(start);
+                    if (suffix) el.textContent += suffix;
+                }
+            }, step);
+            
+            // Store timer info to clear it later if needed
+            el.dataset.timerId = timer;
+        } else {
+            // Reset when out of view
+            el.dataset.animating = 'false';
+            if (el.dataset.timerId) {
+                clearInterval(parseInt(el.dataset.timerId));
             }
-        }, step);
-
-        statObserver.unobserve(el);
+            el.textContent = '0' + (el.dataset.suffix || '');
+        }
     });
 }, { threshold: 0.5 });
 
@@ -353,27 +373,41 @@ const sfx = {
     },
     open: () => {
         if (!audioCtx || audioCtx.state === 'suspended') return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.8);
-        gain.gain.setValueAtTime(0, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
         
-        const osc2 = audioCtx.createOscillator();
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(800, audioCtx.currentTime);
-        osc2.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.8);
-        osc2.connect(gain);
+        // F# Major chord frequencies (classic Mac startup chime approximation)
+        const freqs = [369.99, 466.16, 554.37, 739.99, 932.33, 1108.73];
+        const duration = 3.5; // Long, resonant tail
         
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc2.start();
-        osc.stop(audioCtx.currentTime + 0.8);
-        osc2.stop(audioCtx.currentTime + 0.8);
+        const mainGain = audioCtx.createGain();
+        mainGain.connect(audioCtx.destination);
+        
+        // Attack and long decay for the whole chord
+        mainGain.gain.setValueAtTime(0, audioCtx.currentTime);
+        mainGain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.1);
+        mainGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        
+        // Create an oscillator for each note in the chord
+        freqs.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const oscGain = audioCtx.createGain();
+            
+            // Mix of sine (fundamental) and triangle (harmonics)
+            osc.type = idx < 2 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            // Slightly detune to make it sound chorus-y and rich
+            osc.detune.setValueAtTime(Math.random() * 10 - 5, audioCtx.currentTime);
+            
+            // Balance volumes - lower notes louder, high notes quieter
+            const vol = 1 - (idx * 0.15);
+            oscGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            
+            osc.connect(oscGain);
+            oscGain.connect(mainGain);
+            
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + duration);
+        });
     }
 };
 
