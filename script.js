@@ -35,11 +35,11 @@ document.addEventListener('mousemove', (e) => {
         positions[i * 3 + 1] = (Math.random() - 0.5) * 300;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 300;
 
-        // Alternate cyan and magenta
-        const isCyan = Math.random() > 0.3;
-        colors[i * 3]     = isCyan ? 0   : 1;
-        colors[i * 3 + 1] = isCyan ? 1   : 0;
-        colors[i * 3 + 2] = isCyan ? 0.8 : 1;
+        // Alternate primary and secondary theme colors
+        const isPrimary = Math.random() > 0.3;
+        colors[i * 3]     = 1.0;
+        colors[i * 3 + 1] = isPrimary ? 0.2 : 0.6;
+        colors[i * 3 + 2] = isPrimary ? 0.4 : 0.2;
     }
 
     const geo = new THREE.BufferGeometry();
@@ -325,7 +325,7 @@ function handleSubmit(e) {
     btn.disabled = true;
 
     setTimeout(() => {
-        const to = 'rajkumar.durai1905@gmail.com';
+        const to = 'rajkumardofficial@gmail.com';
         const name = document.getElementById('name')?.value || '';
         const subject = document.getElementById('subject')?.value || 'Portfolio Inquiry';
         const body = document.getElementById('message')?.value || '';
@@ -478,9 +478,9 @@ window.addEventListener('DOMContentLoaded', () => {
 // ============================================
 console.log(
     '%c⚡ Raj Kumar D — Portfolio v2.0',
-    'font-size:18px; color:#00ffcc; font-family:monospace; font-weight:bold;'
+    'font-size:18px; color:#ff3366; font-family:monospace; font-weight:bold;'
 );
 console.log(
     '%cECE Engineer | DRDO Intern | AI & Embedded Systems',
-    'font-size:13px; color:#ff00ff; font-family:monospace;'
+    'font-size:13px; color:#ff9933; font-family:monospace;'
 );
